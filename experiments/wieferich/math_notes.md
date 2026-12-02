@@ -67,6 +67,31 @@ That rate, c log x, is the same order Silverman obtained from the abc conjecture
 - The Riemann hypothesis for Dirichlet L-functions (reported proved in November 2026) gives square-root cancellation in the character sums behind this count, but the main term A/p only dominates the error sqrt(A) once A exceeds about p^2, so the admissible range of bases does not shrink. For a single base nothing follows.
 - The structural obstacle: Artin-type theorems work because "2 has index divisible by k mod p" is a Frobenius condition in the fixed field Q(zeta_k, 2^(1/k)). By Theorem 1, "p is Wieferich" is the condition that a prime above p divides 2 - zeta_d **twice**, with d depending on p. That is a statement about ramification-like multiplicity in a field that changes with p, not about a Frobenius class in a fixed field, so no Chebotarev argument applies.
 
+## 3a. What the Riemann-hypothesis results add (checked 2 December 2026)
+
+Status, from web search (not independently verified by me):
+
+| Statement | Status reported |
+|---|---|
+| RH and GRH for Dirichlet L-functions (Alpoge) | Lean proof, certified by the Lean FRO and Mathlib Initiative on 21 November 2026 |
+| ERH for Dedekind zeta functions of totally real and CM fields (Axiom Math, 29 November 2026) | Lean code that imports three published theorems as axioms (averaged Colmez, Brumer-Stark, dyadic units); conditional on those |
+| GRH for all Hecke L-functions (Masullo manuscript) | Not verified; formalisation projects report several hundred false or imprecise statements and an explicit counterexample to one bound |
+
+Consequences for this problem:
+
+- **Artin-type results are still not unconditional.** Hooley's theorem on the index of 2 needs the Riemann hypothesis for the Kummer fields Q(zeta_k, 2^(1/k)). For k >= 3 these are neither totally real nor CM, and their zeta functions factor into Hecke L-functions over Q(zeta_k), which only the unverified manuscript claims.
+- **Even with full ERH nothing follows for Wieferich primes.** ERH would make the distribution of the index of 2 a theorem (the densities I measured in H34 and H36) and give the Murata-Pomerance bound, largest prime factor of 2^n - 1 above n^(4/3)/log log n for almost all n. Proposition 6 needs that factor above 2^(phi(n)/2); the gap is exponential. And knowing that Phi_n(2) has a prime factor near n^(4/3) does not help, because whether that prime divides Phi_n(2) once or twice is the Wieferich question itself.
+
+**Proposition 9 (small non-Wieferich base; uses GRH for Dirichlet L-functions).** For every odd prime p there is a prime l < 8 log^2 p with q_p(l) != 0. Hence for every x there is a prime l < 8 log^2 x to which at least pi(x)/pi(8 log^2 x) of the primes up to x are non-Wieferich.
+*Proof.* The kernel of q_p is a proper subgroup of (Z/p^2)^*. Under GRH the least positive integer outside a proper subgroup of (Z/m)^* is below 2 log^2 m (Bach), and that integer is prime because the subgroup is closed under multiplication. Take m = p^2, then use the pigeonhole principle over the primes l.
+*Remark.* The base l depends on x, so this says nothing about base 2. An unconditional bound of the same type with a slightly smaller exponent is in the literature (Bourgain, Ford, Konyagin, Shparlinski), so GRH adds only the explicit constant here.
+
+**Heuristic for Conjecture 7.** Treat Phi_n(2) as a random integer N of its size with no prime factor below n. Then the chance that its largest prime factor exceeds sqrt(N) is about
+
+  ln(2(1 - ln n/ln N)) + e^gamma ln n/ln N,
+
+which tends to ln 2 = 0.693 as n grows and equals about 0.73 for n near 300, against 0.77 to 0.79 observed (factors are 1 mod n, which is sparser still). So the predicted density in Conjecture 7 is ln 2.
+
 ## 4. What this does and does not give
 
 - Proved and new here: Theorem 2 (uniqueness of the closed form), Corollary 4 (Aurifeuillian exclusion), Propositions 5 and 6 (exact reformulation and rate), with supporting data.
