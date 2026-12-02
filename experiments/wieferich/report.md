@@ -1,0 +1,90 @@
+# Wieferich search: structural filters — negative result
+
+**Result: no rule passes.** 61 distinct hypotheses were tested on all 50,847,530 primes below 10^9 and none shows a near-miss deficit anywhere near the required significance. The Fermat quotient q(p) = (2^(p-1) - 1)/p mod p behaves as a uniform random residue with respect to every structure tried. There is no filter to recommend, and the success criteria were not weakened to produce one.
+
+## What was done
+
+| Step | Detail |
+|---|---|
+| Data | `gen.c` computes q(p) with split x = a + b*p arithmetic. Exploration: 11 <= p < 10^9 (50,847,530 primes, bases 2, 3, 5, 7). Held-out: 10^9 <= p < 10^10 (404,204,977 primes, base 2). Both prime counts match pi(x); quotients were checked against Python `pow`; the only zeros are 1093 and 3511. |
+| Statistic | Near miss = \|q(p)\|/p < 0.01, q in (-p/2, p/2). Exact null probability per prime, (2*ceil(p/100) - 1)/p. |
+| Test | Each hypothesis splits the primes into cells; z = (observed - expected)/sd per cell. A filter needs a strongly negative z. |
+| Correction | 2,409 cells over all hypotheses. Corrected z > 5 requires raw \|z\| > 6.34. |
+
+## Evidence
+
+- **Exploration (p < 10^9):** most negative cell z = -2.98, most positive z = +3.50, against a threshold of 6.34. Zero cells pass. Full table in `hypotheses.md`, raw numbers in `results.jsonl`.
+- **Sensitivity:** the test would have detected a relative near-miss deficit of 0.9 % in a cell holding half of the primes, 2.0 % in a cell holding a tenth, 6.2 % in a cell holding one percent.
+- **Held-out (10^9 to 10^10):** read exactly once, by `confirm_heldout.py`, with the cell list fixed beforehand. Since nothing qualified, this pass only checks calibration and shows that the six most extreme p-only exploration cells do not replicate:
+
+| Cell | z on exploration | z on held-out | Held-out primes in cell |
+|---|---|---|---|
+| All primes (calibration; 1,017,230 near misses vs 1,016,951 expected on exploration) | +0.28 | -1.93 | 404,204,977 |
+| H22 gap to next prime = 36 | +3.24 | -0.74 | 10,421,821 |
+| H12 popcount(p^-1 mod 2^32) = 19 | +3.22 | -1.51 | 38,820,750 |
+| H18 p = n^2 - 14 | +3.07 | -0.30 | 3,475 |
+| H04 base-11 digit sum = 21 | -2.66 | -0.12 | 703,380 |
+| H19 Zeckendorf weight = 18 | -2.28 | +0.82 | 4,919,874 |
+| H03 base-5 digit sum = 35 | -2.26 | -0.76 | 30,380,186 |
+
+## Hypothesis families covered (all beyond the previously ruled-out list)
+
+- **Digits and shape of p:** digit sums in bases 3, 5, 7, 10, 11, factorial base and Zeckendorf; palindromes; position inside the binade; bits 20-29; runs of 0s and 1s; bit transitions; NAF weight; popcount of 3p and p^2; 2-adic inverse of p; sqrt and cube-root fractional parts; p = n^2 +- k; Collatz stopping time.
+- **Residues:** prime moduli 521-1097; joint classes mod 30030, 2^16, 3^8, 5^5, 7^4; combinations over all primes up to 97.
+- **Neighbouring primes:** gaps on both sides, isolation, balanced primes, prime index, serial dependence on the previous prime's quotient.
+- **p - 1 and p + 1:** number of prime factors, every smoothness level, odd square factors, (p+1)/2 prime, 2p-1 prime.
+- **Order and index of 2:** exact index, l-th power residuacity for l = 8 to 32, orbit length, 2-adic valuation, popcount and residues of the order, least primitive root, index of 3, index of 1+sqrt2, near-divisors of 2^e - c.
+- **Quadratic forms and class numbers:** a^2+b^2 (residues, argument, small components), x^2+2y^2, x^2+3y^2, h(-p) for p < 4*10^6.
+- **Other quotients:** bases 3, 5, 7 (non-linear), Wall-Sun-Sun quotient, joint near misses, second p-adic digit, truncated harmonic sums, continued fraction and low digits of q(p)/p.
+
+## Success criteria, one by one
+
+| Criterion | Status |
+|---|---|
+| 1. Rule cheaper than one exponentiation | No rule exists to cost. |
+| 2. Proof, or deficit at z > 5 after Bonferroni | **Not met.** Best raw z = -2.98; needed -6.34. No new exact exclusion was found either. |
+| 3. Held-out replication | Nothing to replicate. The strongest exploration cells vanish on held-out data. |
+| 4. End-to-end speedup | Not applicable to pruning. Cost reductions below were timed on CPU only. |
+| 5. 1093 and 3511 retained | Trivially: nothing is excluded. |
+
+## Two caveats worth knowing
+
+- **A deficit would not have been enough anyway.** Skipping a class that holds a fraction f of primes and has near-miss rate ratio r saves f of the work and gives up f*r of the expected finds. Only r close to 0, or a proof, lets an exhaustive search skip without loss. The data rule out even small deficits, so this did not arise.
+- **Some features are not filters.** H50-H55 and H58 need a second exponentiation or q itself; they test whether the random model breaks, not whether work can be saved. H49 (class numbers) covers only 141,642 primes and has low power.
+
+## Cost reductions (separate from pruning)
+
+Timed on one CPU core of the analysis container, p near 10^10. **No GPU was available, so nothing here is measured on the RTX 5090**; treat these as leads to benchmark in the real kernel.
+
+| Idea | Finding |
+|---|---|
+| C1 Start from 2^(top exponent bits) | Exact; 4-8 % faster in two runs here (5-6 of 33 squarings skipped). About 6-7 of 63 squarings for 64-bit p. |
+| C4 Division-free base-2 Montgomery start | Verified correct on 17,976 primes (`verify_noR.py`); removes the per-prime R mod p^2 division. Speed unmeasured. |
+| C3 Sieve depth | Sieve by q while c_test * e^-gamma / ln q > c_mark. On CPU (1.67 ns per candidate to sieve vs 427 ns per test) that means sieving to sqrt(N). |
+| C2 Euler prefilter mod p | Rejected: stage 1 costs 0.62 of the full test, so it loses unless under 38 % of survivors are prime. |
+| C5-C8 Batching, batched inversion, harmonic identities, smaller exponents | Rejected by analysis; see `hypotheses.md`. |
+
+## Reproduce
+
+```
+gcc -O3 -march=native -fopenmp -o gen gen.c -lm
+gcc -O3 -march=native -fopenmp -o feat feat.c -lm
+gcc -O3 -march=native -fopenmp -o feat2 feat2.c -lm
+gcc -O3 -march=native -fopenmp -o classno classno.c
+mkdir -p data
+./gen 11 1000000000 data/ex 64 4            && cat data/ex.0* > data/explore.u32 && rm data/ex.0*
+./gen 1000000000 10000000000 data/ho 256 1  && cat data/ho.0* > data/heldout.u64 && rm data/ho.0*
+./feat && ./feat2 && ./classno 4000000 > data/classno.txt
+rm -f results.jsonl
+python3 h_batch1.py     # H00-H21
+python3 h_batch1b.py    # H22-H27 (split off: one process exceeded 15 GB RAM)
+python3 h_batch2.py     # H28-H49
+python3 h_batch3.py     # H50-H61
+python3 confirm_heldout.py                  # the only script that reads the held-out file
+python3 make_md.py                          # writes hypotheses.md
+gcc -O3 -march=native -o bench bench.c -lm && ./bench
+gcc -O3 -march=native -o sievebench sievebench.c -lm && ./sievebench
+python3 verify_noR.py
+```
+
+Data files (about 10.7 GB) are not committed; generation takes roughly 5 minutes on 4 cores, the analysis about 20 minutes. Needs gcc, Python 3 and NumPy 2.
