@@ -89,9 +89,36 @@ Write v(p) for the exact power of p dividing 2^(p-1) - 1. Non-Wieferich means v(
 
 - **What it does not do.** It cannot separate v(p) = 1 from v(p) = 3, 5, ...: no congruence detects "every exponent at least 2". Closing that gap is exactly the missing step.
 
-## 2b. Fibonacci analogue
+## 2b. Fibonacci, Lucas and general Lucas sequences
 
-**Theorem 12 (unconditional).** For every prime q = 5 or 7 mod 12 there is a prime p of rank of apparition q such that the exact power of p dividing F_(p-(5/p)) is odd. So at least (1/2 - o(1)) pi(log_phi x) primes up to x are either not Wall-Sun-Sun primes or satisfy p^3 | F_(p-(5/p)). Proof and checks: `rounds.md`, round 17.
+Notation: z(p) is the rank of apparition of p in the Fibonacci sequence, and w(p) the exact power of p dividing F_z(p), equivalently F_(p-(5/p)). Wall-Sun-Sun means w(p) >= 2.
+
+**Theorem 12 (unconditional).** Let q > 3 be prime.
+- If q = 5 or 7 mod 12 then F_q = 5 mod 8, so F_q is not a square, and some prime p with z(p) = q has w(p) odd.
+- If q = 5, 7 or 11 mod 12 then L_q = 3, 5 or 7 mod 8, so L_q is not a square, and some prime p with z(p) = 2q has w(p) odd.
+- More precisely F_q is not a square whenever q is not +-1 mod 24 (use the residue mod 24: three quarters of all primes).
+
+Hence the number of primes p <= x with w(p) odd is at least (3/4 + 3/4 - o(1)) pi(log_phi x) = (3/2 - o(1)) pi(log_phi x). Each such prime is either not a Wall-Sun-Sun prime or satisfies p^3 | F_(p-(5/p)).
+
+*Proof.* F_n and L_n are periodic mod 8 with period 12 and mod 24 with period 24, and the listed residues are not squares. For prime q every prime factor of F_q has rank q; gcd(F_q, L_q) = 1 and every prime factor of L_q has rank 2q (rank divides 2q and is not 1, 2 or q). The valuation in F_(p-(5/p)) equals that in F_z because p does not divide (p-(5/p))/z. Distinct ranks give distinct primes, and p <= F_q or L_q < phi^(q+1).
+
+- **Checked** (`rounds.md`, round 17 and after): the congruences for all primes below 5000; gcd(F_q, L_q) = 1; ranks of small prime factors of L_q.
+- **Why not a positive proportion of all n.** For squarefree n prime to 6 the primitive part of F_n is 5^S mod 8 with S = -(1/2) * prod over primes l | n of (psi(l) - 1), psi the character mod 12 that is -1 on +-5. S is odd only when n is prime. So mod 8 sees prime indices only; for base 2 the analogous computation (mod 4) works for every squarefree n, which is why Theorem 10 has rate log x and this one has rate log x / log log x.
+
+**Theorem 13 (general Lucas sequences; same proof).** Let U_n = P U_(n-1) - Q U_(n-2), U_0 = 0, U_1 = 1, and let m be a modulus prime to Q with U mod m of period T. If r is prime to T and U_r mod m is a unit that is not a square, then for every prime q = r mod T some primitive prime factor of U_q has odd multiplicity. `lucas_general.py` finds such classes for:
+
+| Sequence | Share of prime indices covered | Modulus |
+|---|---|---|
+| Fibonacci (1, -1) | 3/4 | 24 |
+| Pell (2, -1) | 1/2 | 8 |
+| Jacobsthal (1, -2) | 1/2 | 3 |
+| (3^n - 1)/2 | 1/2 | 8 |
+| (5^n - 1)/4 | 3/4 | 8 |
+| U(4, 1) | 3/4 | 24 |
+| U(1, -3) | 3/4 | 40 |
+| 3^n - 2^n | none found | |
+
+In each covered case: infinitely many primes whose multiplicity at their rank is odd, unconditionally.
 
 ## 3. Equidistribution
 
