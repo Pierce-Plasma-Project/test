@@ -30,7 +30,7 @@ and Phi_d(2) = L_d M_d with L_d = gcd(Phi_d(2), A_m), M_d = gcd(Phi_d(2), B_m) c
 *Proof.* A_m B_m = (2^m + 1)^2 - 2^(m+1) = 2^(2m) + 1; A_m and B_m are odd and differ by 2^((m+3)/2), hence coprime. Phi_d(2) divides 2^(2m) + 1. Apply Theorem 3.
 
 - **Why it exists.** In Z[i], 2 = -i(1+i)^2. For d = 4 mod 8 the root of unity i*zeta_d is a square in Q(zeta_d), so 2 - zeta_d = -i((1+i)^2 - eta^2) factors as a difference of squares. This happens at one level only: in Q(zeta_(2^k)), k >= 3, 2 is a unit times a power of 1 - zeta, and that unit is not a root of unity.
-- **Data** (`aurif.py`). L_d M_d = Phi_d(2) with gcd 1 checked for every d = 4 mod 8 below 3000. Exactly one third of primes have order = 4 mod 8. Below 10^9 the rule Phi_d(2) < p^2 excludes 13 primes of such order and Corollary 4 excludes 31 more, so the proved exclusions below 10^9 rise from 68 to 99.
+- **Data** (`aurif.py`). L_d M_d = Phi_d(2) with gcd 1 checked for every d = 4 mod 8 below 3000. One third of primes have order = 4 mod 8 (0.3333 observed below 10^9). Below 10^9 the rule Phi_d(2) < p^2 excludes 13 primes of such order and Corollary 4 excludes 31 more, so the proved exclusions below 10^9 rise from 68 to 99.
 - **A curiosity.** 1093 has order 364 = 4 mod 8, and 1093^2 divides its Aurifeuillian factor, as Theorem 3 requires.
 
 ## 2. Large prime factors of Phi_n(2)
@@ -39,7 +39,7 @@ and Phi_d(2) = L_d M_d with L_d = gcd(Phi_d(2), A_m), M_d = gcd(Phi_d(2), B_m) c
 *Proof.* Theorem 1, plus the fact that a prime factor of Phi_n(2) not dividing n has order exactly n.
 
 **Proposition 6 (sufficient condition, with a rate).** Let F be Phi_n(2), or L_n or M_n when n = 4 mod 8. If the largest prime factor P of F satisfies P^2 > F, then P is non-Wieferich. If this holds for a set of n of lower density delta, then the number of non-Wieferich primes up to x is at least (delta + o(1)) log2 x.
-*Proof.* Theorem 3 (P > sqrt F >= ... > n, so P does not divide n), and P <= Phi_n(2) < 2^n.
+*Proof.* A prime factor of Phi_n(2) that divides n is at most n, while P > sqrt(F) > n once n is past a small bound; so P has order exactly n and Theorem 3 applies. Finally P <= Phi_n(2) < 2^n, so n <= log2 x covers all such P <= x.
 
 That rate, c log x, is the same order Silverman obtained from the abc conjecture. For a random integer the largest prime factor exceeds the square root with probability ln 2 = 0.69, so the condition is expected to hold for a positive proportion of n; proving it for infinitely many n is open, and the best proved lower bound for the largest prime factor of Phi_n(2) (Stewart) is only slightly larger than n.
 
