@@ -46,3 +46,15 @@ Each round is one distinct attempt. "Result" says plainly what came out. Proofs 
 - **Shown not to work:** every attempt at a uniform non-square proof beyond the 2-adic cases (rounds 1, 11); every route from odd valuation to valuation exactly one.
 - **The wall, stated once:** in all three settings examined (2^n - 1, Lucas sequences, function-field analogies) the step from "not a square" to "not powerful" is known only under abc. That step is the breakthrough, and none of these rounds reached it.
 - **For a search:** the proved rules remove at most 15 primes between 2^64 and 2^66. Nothing here shortens the search.
+
+
+# After round 20: Wall-Sun-Sun and general Lucas sequences
+
+| Item | Result |
+|---|---|
+| Lucas numbers | L_q is not a square for primes q = 5, 7, 11 mod 12, and F_q is not a square unless q = +-1 mod 24. Count of primes with odd Fibonacci valuation rises to (3/2 - o(1)) pi(log_phi x) |
+| Why prime indices only | Explicit formula for the primitive part mod 8 shows composite squarefree indices always give 1 mod 8 |
+| General Lucas sequences | The same argument covers Pell, Jacobsthal, (3^n-1)/2, (5^n-1)/4 and others (`lucas_general.py`); no class found for 3^n - 2^n |
+| Exact exclusions for Wall-Sun-Sun | Cofactor rule plus the Aurifeuillian factorisation of L_(5n): 119 primes below 10^9 proved non-Wall-Sun-Sun without testing (`wss.py`) |
+| Small ranks | No Wall-Sun-Sun prime of any size has rank below 383 (complete factorisations computed here) |
+| Literature | A November 2026 preprint (arXiv 2611.20650) proves multiplicity-one results for Lucas sequences only under abc and states that squarefreeness of prime-index Fibonacci numbers is open; published tables factor F_n completely to n = 1000 |

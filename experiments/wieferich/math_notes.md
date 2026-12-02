@@ -120,6 +120,21 @@ Hence the number of primes p <= x with w(p) odd is at least (3/4 + 3/4 - o(1)) p
 
 In each covered case: infinitely many primes whose multiplicity at their rank is odd, unconditionally.
 
+## 2c. Wall-Sun-Sun: exact exclusions and small ranks
+
+Let Phi^F_n denote the primitive part of F_n (the product of F_d^mu(n/d) over d | n).
+
+**Theorem 14 (characterisation and cofactor rule).** A prime p with rank z is Wall-Sun-Sun iff p^2 | Phi^F_z. If Phi^F_z = F * G with gcd(F, G) = 1 and p | F, then p is Wall-Sun-Sun iff p^2 | F; so p is not Wall-Sun-Sun whenever F < p^2.
+*Proof.* As Theorems 1 and 3: the valuation of p in F_(p-(5/p)) equals that in F_z, and the non-primitive factors F_d (d | z, d < z) are prime to p.
+
+**Corollary 15 (Aurifeuillian exclusion for Fibonacci).** For odd n, L_(5n) = L_n (5F_n^2 - 5F_n + 1)(5F_n^2 + 5F_n + 1) (Lucas), and this splits Phi^F_(10n) into two coprime pieces of about half the size. A prime of rank 10n is not Wall-Sun-Sun if the piece it divides is below p^2.
+
+**Data** (`wss.py`).
+- The split is exact and coprime for every n = 10 mod 20 below 3000. 13.9 % of primes have rank = 10 mod 20.
+- Below 10^9 the basic rule excludes 96 primes and the Aurifeuillian pieces 23 more: 119 proved non-Wall-Sun-Sun primes without testing. As for base 2, this is negligible for a search.
+- The primitive part of F_n is completely factored here for every n < 383 (597 of 626 pieces up to n = 600) and has no repeated primitive prime factor. So a Wall-Sun-Sun prime of any size has rank at least 383, with no reliance on a search bound. (Published tables factor F_n completely up to n = 1000, which would push this further.)
+- The largest prime factor of a piece exceeds its square root in 490 of 597 cases (0.82), the same proportion as for Phi_n(2).
+
 ## 3. Equidistribution
 
 **Proposition 8 (what is provable: averaging over the base).** For a prime p and A >= 1, the number of 1 <= a <= A prime to p with q_p(a) = 0 is A(p-1)/p^2 + O(p). Hence for A >= x^2 the average over bases a <= A of the number of base-a Wieferich primes up to x is log log x + O(1).
