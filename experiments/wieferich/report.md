@@ -1,6 +1,6 @@
 # Wieferich search: structural filters — negative result
 
-**Result: no rule passes.** 102 distinct hypotheses (61 in a first round, 40 in a second, and an all-features machine-learning model in a third) were tested on all 50,847,530 primes below 10^9 and none shows a near-miss deficit anywhere near the required significance. The Fermat quotient q(p) = (2^(p-1) - 1)/p mod p behaves as a uniform random residue with respect to every structure tried. There is no filter to recommend, and the success criteria were not weakened to produce one.
+**Result: no rule passes.** 103 distinct hypotheses (61 in a first round, 40 in a second, an all-features machine-learning model in a third, and a scan for closed-form quotients in a fourth) were tested on all 50,847,530 primes below 10^9 and none shows a near-miss deficit anywhere near the required significance. The Fermat quotient q(p) = (2^(p-1) - 1)/p mod p behaves as a uniform random residue with respect to every structure tried. There is no filter to recommend, and the success criteria were not weakened to produce one.
 
 ## What was done
 
@@ -9,7 +9,7 @@
 | Data | `gen.c` computes q(p) with split x = a + b*p arithmetic. Exploration: 11 <= p < 10^9 (50,847,530 primes, bases 2, 3, 5, 7). Held-out: 10^9 <= p < 10^10 (404,204,977 primes, base 2). Both prime counts match pi(x); quotients were checked against Python `pow`; the only zeros are 1093 and 3511. |
 | Statistic | Near miss = \|q(p)\|/p < 0.01, q in (-p/2, p/2). Exact null probability per prime, (2*ceil(p/100) - 1)/p. |
 | Test | Each hypothesis splits the primes into cells; z = (observed - expected)/sd per cell. A filter needs a strongly negative z. |
-| Correction | 4,168 cells over all hypotheses. Corrected z > 5 requires raw \|z\| > 6.42. |
+| Correction | 4,169 cells over all hypotheses. Corrected z > 5 requires raw \|z\| > 6.42. |
 
 ## Evidence
 
@@ -126,6 +126,7 @@ python3 h_batch4.py     # H62-H101 (p-only part)
 python3 h_batch5.py     # H62-H101 (feature-based part; resumable)
 python3 h_ml.py         # H102 (needs: pip install lightgbm)
 python3 exact_exclusion.py
+python3 h_rational.py   # H103, reads both ranges with a cell fixed in advance
 python3 count_model.py  # counting model test, writes count_model.json
 python3 small_order.py  # certificate for small orders
 python3 confirm_heldout.py                  # held-out pass after round 1

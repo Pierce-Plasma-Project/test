@@ -2,8 +2,8 @@
 
 Exploration set: all 50,847,530 primes 11 <= p < 10^9. Statistic: near miss = |q(p)|/p < 0.01 with q(p) = (2^(p-1)-1)/p mod p taken in (-p/2, p/2). Null model: q(p) uniform on {0..p-1}, exact per-prime probability (2*ceil(p/100)-1)/p. Each hypothesis splits the primes into cells; z = (observed - expected)/sd per cell. A usable filter needs a cell with a near-miss **deficit**, i.e. a large negative z.
 
-- Hypotheses tested: **102** (plus H00 calibration). Cells tested in total: **4168**.
-- Bonferroni: a corrected z > 5 over 4168 tests needs a raw |z| > **6.42**.
+- Hypotheses tested: **103** (plus H00 calibration). Cells tested in total: **4169**.
+- Bonferroni: a corrected z > 5 over 4169 tests needs a raw |z| > **6.42**.
 - Most negative cell: z = -4.35. Most positive cell: z = +3.50. Cells beyond the threshold: **0**.
 - Verdict column: FAIL = no cell reaches the threshold (no evidence of structure).
 
@@ -112,6 +112,7 @@ Exploration set: all 50,847,530 primes 11 <= p < 10^9. Statistic: near miss = |q
 | H100 | sign of ((p-1)/2)! mod p (p = 3 mod 4, p < 1e6) | Cell 1 = ((p-1)/2)! = +1 mod p, cell 0 = -1 (Mordell: decided by the class number h(-p) mod 4). Low power. | 2 | -0.87 (plus=1) | -0.58 (plus=0) | 0.55 | O(p) / class number | FAIL |
 | H101 | Jacobi symbol of p modulo composite Mersenne numbers | Cell = Jacobi symbol (p | 2^k - 1) for k = 11, 23, 29, 37 (prime factors up to 6e8, far beyond the residue range already examined). | 8 | -0.77 ((p|2^29-1)=0) | +1.17 ((p|2^29-1)=1) | 0.46 | O(log p) | FAIL |
 | H102 | gradient-boosted model on all 94 filter-type features | LightGBM (300 trees) trained on p < 7e8 to predict near misses from bits, residues, gaps, orders/indices, factor structure, quadratic forms, splitting types; scored on 3M unseen primes in [7e8, 1e9). Cells: validation AUC against 0.5; near-miss rate among the lowest-scored 1 %, 10 %, 50 %. _Note: out-of-sample within the exploration range; catches feature interactions that single-feature cells cannot._ | 4 | -1.59 (lowest-scored 50%) | +1.53 (lowest-scored 1%) | 1.43 | most features cost more than the test | FAIL |
+| H103 | q(p) equal to a small rational a/m mod p | Primes 1e6 <= p < 1e10 (454974013). Count of primes with |m*q(p) mod p| <= 100 for some m <= 32, against uniform surrogates on the same primes. A family with a closed-form quotient (the source of every proved exclusion) would show up as an excess. _Note: two-sample Poisson z; uses both ranges, cell fixed in advance._ | 1 | -0.47 (observed vs surrogate) | -0.47 (observed vs surrogate) | 0.22 | needs q (diagnostic, not a filter) | FAIL |
 
 ## Cost-reduction ideas (not pruning; logged separately)
 

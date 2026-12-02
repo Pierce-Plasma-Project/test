@@ -29,6 +29,14 @@ Why it does not help here:
 - **Why Artin-type arguments do not transfer.** Results such as Hooley's proof of Artin's primitive root conjecture work because "2 has index divisible by k mod p" is a splitting condition of p in a fixed field Q(zeta_k, 2^(1/k)), so Chebotarev with a GRH error term applies. "2^(p-1) = 1 mod p^2" is not a splitting condition in any fixed number field, so there is no L-function whose zeros govern it. Those arguments would also need GRH for Kummer fields (Hecke L-functions), which the verified proof is not reported to cover.
 - **What becomes rigorous.** Explicit prime-counting error terms, so the sums of 1/p in `counting.md` can be bounded exactly, and deterministic Miller-type primality tests. Neither removes candidates.
 
+## Follow-up (later the same day)
+
+- Search limit confirmed from several sources (OEIS A001220, MathWorld, Prime-Wiki): PrimeGrid completed the base-2 search to 2^64 on 29 December 2022, with checksummed double-checking, and has no plans to continue. Only 1093 and 3511 are known as of October 2026.
+- A search for proved "cannot be Wieferich" classes returned only Johnson's result that Mersenne primes are not Wieferich (a case of the small-order rule) and the converse remark that a prime whose square divides a Fermat or Mersenne number must be Wieferich.
+- A search for an amortised algorithm computing Fermat quotients for all primes in an interval (remainder-tree style, as exists for Wilson quotients) found nothing. For Wieferich the direct test is already O(log p) multiplications per prime, so such a method would not be expected to win.
+- Full texts are still unread: a new environment allowing arxiv.org, Wikipedia and the two paper hosts was approved, but the fetch tool does not use the session proxy and a direct download was refused by the permission system.
+- New experiment H103 (`h_rational.py`): if any family of primes had a closed-form quotient (the source of every proved exclusion), q(p) would equal a small rational a/m mod p more often than chance. On 454,974,013 primes from 10^6 to 10^10: 2,048 such primes against 2,078 for uniform surrogates (z = -0.47). The scan does pick up the known case 2^31 - 1 with q = -1/31, and nothing in excess.
+
 ## Consequence
 
 The position in `report.md` stands. The only lossless reduction of a candidate list is removing composites (deeper sieving). For the primes themselves, the proved exclusions cover about one prime in a million, and 102 statistical tests plus an all-features model found nothing.
