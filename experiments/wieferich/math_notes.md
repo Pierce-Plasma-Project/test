@@ -76,6 +76,14 @@ Write v(p) for the exact power of p dividing 2^(p-1) - 1. Non-Wieferich means v(
 - **Relation to the literature.** The qualitative statement (finitely many super-Wieferich primes implies infinitely many non-Wieferich primes) is a theorem of Murty and Seguin, proved for general bases in number fields with Siegel's theorem on integral points. For base 2 the congruence mod 4 replaces Siegel's theorem and gives an explicit rate, of the same order log x that Silverman obtained from abc. I found the rate in none of the sources I could access, but I could only read search summaries, so I do not claim priority.
 - **How strong is the remaining hypothesis.** Under the random model the expected number of super-Wieferich primes above y is about the sum of 1/p^2, roughly 1/(y ln y): about 10^-21 above 2^64. Neither 1093 nor 3511 is super-Wieferich (checked), and the completed search to 2^64 found no other Wieferich prime, so the hypothesis reduces to: no prime above 2^64 has p^3 | 2^(p-1) - 1.
 - **Data** (`odd_valuation.py`). Lemma 9a checked for every n up to 3000. Exceptional n up to 3000: ten (6, 21, 110, 155, 253, 602, 889, 1081, 2265, 2485). Usable n: 1812 of 3000 (0.604, against 6/pi^2 = 0.608). All 226 completely factored pieces with squarefree n <= 400 are squarefree, so there every prime has v(p) = 1.
+**Theorem 10a (larger constant).** If n = 4m with m odd and squarefree, then Phi_n(2) = 5 mod 8, so it is again not a square and (outside the density-zero set where the intrinsic prime interferes) some prime of order n has v(p) odd. Together with Theorem 10:
+
+  #{p <= x : v(p) is odd} >= (7/pi^2 - o(1)) log2 x = 1.02 ln x.
+
+*Proof.* Phi_n(2) = Phi_(2m)(4) and Phi_(2m)(x) = 1 - mu(2m) x + (terms divisible by x^2), so Phi_n(2) = 1 +- 4 = 5 mod 8. Such n have density 1/pi^2; squarefree n have density 6/pi^2.
+
+- **Data.** The congruence holds for all 305 such n up to 3000. For the remaining 871 non-squarefree n up to 3000, Phi_n(2) is a quadratic non-residue modulo some prime below 400 in every case, so it is never a square there either. This suggests the constant can be raised to 1 (every n), but a uniform proof needs an argument for Phi_m(2^k) with k >= 3 that I do not have.
+
 - **What it does not do.** It cannot separate v(p) = 1 from v(p) = 3, 5, ...: no congruence detects "every exponent at least 2". Closing that gap is exactly the missing step.
 
 ## 3. Equidistribution
@@ -111,6 +119,11 @@ Consequences for this problem:
   ln(2(1 - ln n/ln N)) + e^gamma ln n/ln N,
 
 which tends to ln 2 = 0.693 as n grows and equals about 0.73 for n near 300, against 0.77 to 0.79 observed (factors are 1 mod n, which is sparser still). So the predicted density in Conjecture 7 is ln 2.
+
+## 3b. Why the function-field proof does not transfer
+
+- Over function fields the analogous finiteness and infinitude statements are proved by applying a derivation: it kills p-th powers, so a vanishing Fermat-type quotient forces a derivative to vanish at the place, which can happen only finitely often (Voloch; more recent work for Drinfeld modules). Voloch notes that this analogy would suggest finitely many Wieferich primes over Z, while the random model suggests log log x; the two guides disagree.
+- Over Z the only substitute is Buium's p-derivation delta_p(a) = (a - a^p)/p, and delta_p(2) = -2 q(p) mod p: the Fermat quotient **is** the derivative. But delta_p depends on p; there is no single derivation of Z whose reduction is delta_p for all p. The abc conjecture is the standard stand-in for that missing global derivative, which is why every infinitude result for non-Wieferich primes goes through abc or, as in section 2a, stops one step short.
 
 ## 4. What this does and does not give
 
