@@ -179,3 +179,5 @@ Neither excludes 1093 or 3511. The stronger rule is valid but removes at most on
 - No prime is skipped. No hits among the first 2,000,000 primes above 2^64, as expected.
 
 Scale of the job: [2^64, 2^65) holds about 4.1e17 primes and carries an expected 0.0155 Wieferich primes (1.5 % chance of one). At this CPU's rate the complete-sieve pipeline needs about 16,500 core-years for that interval. A GPU doing 10^9 tests per second would need about 13 years.
+
+**Specialised arithmetic for [2^64, 2^65) (`bench65.c`).** Because n^2 < 2^130, the top limb of every residue and of the modulus is at most 3. A dedicated squaring that exploits this needs about 12 full multiplications per step instead of 21. It gives identical results on 300,000 odd n across the interval, but on this CPU it is not faster (897 ns against 871 ns, 0.97x): the CPU is limited by the carry chain, not by the number of multiplications. On a GPU, where 64-bit multiplications dominate, the lower count may pay; not measured.

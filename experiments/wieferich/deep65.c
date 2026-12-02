@@ -34,6 +34,7 @@ static int wtest(u128 n, u64 *v){ mod_t M; u64 n0 = (u64)n, n1 = (u64)(n >> 64);
     u64 one[3] = {1, 0, 0}; mmul(x, one, x, &M); if (v) { v[0] = x[0]; v[1] = x[1]; v[2] = x[2]; }
     u64 nm1[3] = {M.N[0] - 1, M.N[1], M.N[2]};
     return (x[0] == 1 && !x[1] && !x[2]) || (x[0] == nm1[0] && x[1] == nm1[1] && x[2] == nm1[2]); }
+#ifndef NOMAIN
 int main(int argc, char **argv){
     if (argc > 1) { for (int i = 1; i < argc; i++) { u128 n = ((u128)1 << 64) + strtoull(argv[i], 0, 10); u64 v[3]; int h = wtest(n, v); printf("%s %d %llu %llu %llu\n", argv[i], h, (unsigned long long)v[2], (unsigned long long)v[1], (unsigned long long)v[0]); } return 0; }
     const u64 NODD = 1ULL << 30;                                                   // odd n = 2^64 + 1 + 2j
@@ -54,3 +55,4 @@ int main(int argc, char **argv){
     double a = now(); u64 hits = 0, done = 0; for (u64 j = 0; j < NODD && done < 2000000; j++) if (!(bm[j >> 3] >> (j & 7) & 1)) { hits += wtest(((u128)1 << 64) + 1 + 2 * j, 0); done++; }
     printf("full test on the first %llu survivors above 2^64: %.1f ns each, hits %llu\n", (unsigned long long)done, (now() - a) / done * 1e9, (unsigned long long)hits);
     return 0; }
+#endif
