@@ -58,6 +58,26 @@ That rate, c log x, is the same order Silverman obtained from the abc conjecture
 
 **Conjecture 7.** The set of n for which the largest prime factor of Phi_n(2) exceeds sqrt(Phi_n(2)) has positive lower density. (By Proposition 6 this would give at least c log x non-Wieferich primes up to x with no appeal to abc.)
 
+## 2a. An unconditional lower bound: primes where the valuation is odd
+
+Write v(p) for the exact power of p dividing 2^(p-1) - 1. Non-Wieferich means v(p) = 1; Wieferich means v(p) >= 2; call p super-Wieferich if v(p) >= 3.
+
+**Lemma 9a.** For squarefree n >= 3, Phi_n(2) = 3 mod 4. For n >= 3 not squarefree, Phi_n(2) = 1 mod 4.
+*Proof.* For n >= 2, Phi_n(x) = 1 - mu(n) x + (terms divisible by x^2) with integer coefficients, so Phi_n(2) = 1 - 2 mu(n) mod 4.
+
+**Theorem 10 (unconditional).** Let n >= 3 be squarefree, and suppose n is not of the form r * ord_r(2) with r = 3 mod 4 the largest prime factor of n. Then there is a prime p with ord_p(2) = n and v(p) odd. Consequently
+
+  #{p <= x : v(p) is odd} >= (6/pi^2 - o(1)) log2 x.
+
+*Proof.* Phi_n(2) = r^e * P, where e is 0 or 1, r is the largest prime factor of n (e = 1 exactly when n = r * ord_r(2)), and every prime factor of P has order exactly n. By Lemma 9a and the hypothesis, P = 3 mod 4, so P is not a square and some prime p divides P to an odd power; v(p) is that power because p does not divide (p-1)/n. Different n give different p, and p <= Phi_n(2) < 2^n. Squarefree n have density 6/pi^2; the excluded n number at most pi(y) up to y, one per prime r.
+
+**Corollary 11.** #{p <= x : p non-Wieferich} + #{p <= x : p super-Wieferich} >= (6/pi^2 - o(1)) log2 x. In particular, if only finitely many primes satisfy p^3 | 2^(p-1) - 1, then there are at least (6/pi^2 - o(1)) log2 x = 0.877 ln x non-Wieferich primes up to x.
+
+- **Relation to the literature.** The qualitative statement (finitely many super-Wieferich primes implies infinitely many non-Wieferich primes) is a theorem of Murty and Seguin, proved for general bases in number fields with Siegel's theorem on integral points. For base 2 the congruence mod 4 replaces Siegel's theorem and gives an explicit rate, of the same order log x that Silverman obtained from abc. I found the rate in none of the sources I could access, but I could only read search summaries, so I do not claim priority.
+- **How strong is the remaining hypothesis.** Under the random model the expected number of super-Wieferich primes above y is about the sum of 1/p^2, roughly 1/(y ln y): about 10^-21 above 2^64. Neither 1093 nor 3511 is super-Wieferich (checked), and the completed search to 2^64 found no other Wieferich prime, so the hypothesis reduces to: no prime above 2^64 has p^3 | 2^(p-1) - 1.
+- **Data** (`odd_valuation.py`). Lemma 9a checked for every n up to 3000. Exceptional n up to 3000: ten (6, 21, 110, 155, 253, 602, 889, 1081, 2265, 2485). Usable n: 1812 of 3000 (0.604, against 6/pi^2 = 0.608). All 226 completely factored pieces with squarefree n <= 400 are squarefree, so there every prime has v(p) = 1.
+- **What it does not do.** It cannot separate v(p) = 1 from v(p) = 3, 5, ...: no congruence detects "every exponent at least 2". Closing that gap is exactly the missing step.
+
 ## 3. Equidistribution
 
 **Proposition 8 (what is provable: averaging over the base).** For a prime p and A >= 1, the number of 1 <= a <= A prime to p with q_p(a) = 0 is A(p-1)/p^2 + O(p). Hence for A >= x^2 the average over bases a <= A of the number of base-a Wieferich primes up to x is log log x + O(1).
@@ -94,7 +114,7 @@ which tends to ln 2 = 0.693 as n grows and equals about 0.73 for n near 300, aga
 
 ## 4. What this does and does not give
 
-- Proved and new here: Theorem 2 (uniqueness of the closed form), Corollary 4 (Aurifeuillian exclusion), Propositions 5 and 6 (exact reformulation and rate), with supporting data.
+- Proved here: Theorem 2 (uniqueness of the closed form), Corollary 4 (Aurifeuillian exclusion), Propositions 5 and 6 (exact reformulation and rate), Theorem 10 and Corollary 11 (unconditional log x lower bound for primes of odd valuation), with supporting data.
 - Effect on a search: none of practical size. The exclusions remain at most two primes per order (one per coprime piece).
 - The real breakthrough would be Conjecture 7 for infinitely many n. That is a problem about large prime factors of cyclotomic values, and it does not depend on how many primes have been tested, so neither more CPU nor a GPU moves it.
 
@@ -104,4 +124,5 @@ which tends to ln 2 = 0.693 as n grows and equals about 0.73 for n near 300, aga
 python3 aurif.py                 # needs data/explore.u32 and data/feat.u32
 pip install cypari2
 python3 phi_factor.py 400 20     # writes phi_factor.json (about 15 minutes)
+python3 odd_valuation.py         # checks Lemma 9a and the exceptional set
 ```
