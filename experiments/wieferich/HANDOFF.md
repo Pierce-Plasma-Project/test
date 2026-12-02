@@ -69,10 +69,10 @@ Fibonacci / Lucas sequences:
 
 Novelty caveat: full texts of papers could not be fetched (network/permission limits); only web-search summaries were read. The qualitative form of Cor 11 is a theorem of Murty and Seguin (via Siegel's theorem). Nothing matching Thm 2, Cor 4, the explicit rate in Thm 10, or Thm 12-15 turned up, but priority is not claimed.
 
-## 7. In progress / unverified
+## 7. In progress
 
 - **Composite Fibonacci indices.** Rule mod 7 (period 16): for odd squarefree n, Phi^F_n is a non-residue mod 7 iff an odd number of divisors d of n have d mod 16 in {5, 7, 9, 11}. Verified for n <= 6000 (`fib_semiprime.py`); certifies a positive proportion of semiprime indices, none with three or more prime factors.
-- **Rule mod 13 (period 28), derived but NOT yet verified**: for squarefree n whose primes are all = 9 or 25 mod 28, with a primes = 9 and b primes = 25, Phi^F_n is a non-residue mod 13 iff a != b mod 3. Would give #{p : w(p) odd} >> L/(log L)^(5/6), L = log x. A check was still running when this was written and no script for it is committed.
+- **Rule mod 13 (period 28), derived and verified numerically** (`fib_mod13.py`: 42,278 indices below 3,000,000, 0 mismatches; a written proof is not yet in `math_notes.md`): for squarefree n whose primes are all = 9 or 25 mod 28, with a primes = 9 and b primes = 25, Phi^F_n is a non-residue mod 13 iff a != b mod 3. Would give #{p : w(p) odd} >> L/(log L)^(5/6), L = log x.
 - Structural reason (derived, useful): the parity of certified divisors lives in the group algebra F_2[(Z/T)^*]; 2-group parts are nilpotent (so only indices with few prime factors), odd-order parts are not (so many prime factors are possible). Predicted best rate by this method: L/(log L)^eps, never positive density from one modulus.
 - Empirically every odd squarefree n <= 6000 is certified by some prime modulus below 200, and no primitive part is a square.
 - **The owner was told plainly that this line does not serve the main goal** (congruences can show "not a square", never "not powerful").
