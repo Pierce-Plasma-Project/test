@@ -76,6 +76,15 @@ PrimeGrid completed the base-2 search up to 2^64 on 29 December 2022 (checksumme
 
 `deep.c`. In the window [2^62, 2^62 + 2^31), a sieve by primes up to 2^16 leaves 108.7 million candidates of which only 50.0 million are prime: 2.18 candidates tested per prime. Sieving to 2^31 leaves the primes alone. On one CPU core the whole pipeline (sieve plus test) runs 1.58x faster than with a 2^16 sieve and 2.35x faster than with a 2^10 sieve; the extra sieving costs 8 s against 33 s of tests saved. Full table in `hypotheses.md`. This is lossless, but it removes composites, not primes, and on a fast GPU the sieve becomes the bottleneck before the complete depth is reached. It is a cost reduction in the sense of the original brief, not a pruning rule.
 
+## Above 2^64 (the only range left)
+
+`deep65.c`, table in `hypotheses.md`. Measured on the 2^30 odd integers starting at 2^64 with a 192-bit test verified against Python:
+
+- **Prime-pruning:** none. Nothing found in this work or the literature removes primes above 2^64.
+- **Composites:** a sieve to 2^16 sends 2.25 candidates to the test per prime; a sieve to 2^32 is complete in this window and sends 1.00. End to end on one CPU core that is 1.70x faster (103.1 s to 60.8 s per window).
+- **Test cost:** 886 ns per candidate against 564 ns just below 2^62, because n^2 no longer fits 128 bits. The division-free start saves 7 of 64 squarings.
+- **Yield:** [2^64, 2^65) holds about 4.1e17 primes for an expected 0.0155 finds. That is roughly 16,500 CPU core-years at the measured rate, or about 13 years for a GPU testing 10^9 candidates per second.
+
 ## Success criteria, one by one
 
 | Criterion | Status |
@@ -140,6 +149,7 @@ gcc -O3 -march=native -o bench bench.c -lm && ./bench
 gcc -O3 -march=native -o sievebench sievebench.c -lm && ./sievebench
 python3 verify_noR.py
 gcc -O3 -march=native -o bench2 bench2.c -lm && ./bench2
+gcc -O3 -march=native -o deep65 deep65.c && ./deep65   # same experiment just above 2^64 (192-bit test, ~1.3 GB RAM)
 gcc -O3 -march=native -o deep deep.c && ./deep   # sieve-depth experiment at 2^62 (needs ~1 GB RAM, ~3 min)
 ```
 

@@ -43,3 +43,23 @@ Neither excludes 1093 or 3511. The stronger rule is valid but removes at most on
 - This removes composites only. No prime is skipped, so no expected find is lost and 1093 and 3511 are unaffected.
 - On this CPU, deeper is better all the way to the complete sieve. One core-second of extra sieving removes 9.3 million candidates going from 2^16 to 2^20 and 4.9 million going from 2^28 to 2^31.
 - On a GPU the balance depends on test throughput. Extra sieving on a CPU core pays only while the GPU tests fewer than those 5 to 9 million candidates per second per sieving core; beyond that the sieve itself has to run on the GPU or be bucketed. Not measured here (no GPU).
+
+## Above 2^64 specifically (round 6)
+
+`deep65.c`, results in `deep65_result.txt`. Window: the 2^30 odd integers in [2^64, 2^64 + 2^31). Here n needs 65 bits and n^2 up to 130 bits, so the test uses 3-limb (192-bit) Montgomery arithmetic mod n^2 with the division-free start (57 squarings instead of 64). Verified against Python on primes and composites above 2^64. One CPU thread.
+
+| Sieve by primes up to | Candidates tested | Candidates per prime | Sieve time | Test time | Total | Speed vs 2^16 |
+|---|---|---|---|---|---|---|
+| 2^10 | 173,188,511 | 3.58 | 3.1 s | 153.4 s | 156.6 s | 0.66x |
+| 2^13 | 133,681,478 | 2.76 | 5.1 s | 118.4 s | 123.5 s | 0.83x |
+| 2^16 | 108,692,791 | 2.25 | 6.8 s | 96.3 s | 103.1 s | 1.00x |
+| 2^20 | 86,997,171 | 1.80 | 9.0 s | 77.1 s | 86.1 s | 1.20x |
+| 2^24 | 73,136,282 | 1.51 | 10.8 s | 64.8 s | 75.6 s | 1.36x |
+| 2^28 | 60,578,731 | 1.25 | 12.7 s | 53.7 s | 66.3 s | 1.55x |
+| 2^32 (complete in this window) | 48,409,740 | 1.00 | 17.9 s | 42.9 s | 60.8 s | 1.70x |
+
+- A sieve to 2^32 is complete here: the smallest product of two primes above 2^32 exceeds 2^64 + 2^33. The survivor count matches 2^31/ln(2^64) = 48.4 million.
+- The test costs 886 ns per candidate above 2^64 against 564 ns just below 2^62 (1.57x), because of the third limb. Composites are therefore more expensive to carry, and the complete sieve is worth more here (1.70x) than at 2^62 (1.58x).
+- No prime is skipped. No hits among the first 2,000,000 primes above 2^64, as expected.
+
+Scale of the job: [2^64, 2^65) holds about 4.1e17 primes and carries an expected 0.0155 Wieferich primes (1.5 % chance of one). At this CPU's rate the complete-sieve pipeline needs about 16,500 core-years for that interval. A GPU doing 10^9 tests per second would need about 13 years.
