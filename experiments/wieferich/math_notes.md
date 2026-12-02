@@ -84,6 +84,9 @@ Write v(p) for the exact power of p dividing 2^(p-1) - 1. Non-Wieferich means v(
 
 - **Data.** The congruence holds for all 305 such n up to 3000. For the remaining 871 non-squarefree n up to 3000, Phi_n(2) is a quadratic non-residue modulo some prime below 400 in every case, so it is never a square there either. This suggests the constant can be raised to 1 (every n), but a uniform proof needs an argument for Phi_m(2^k) with k >= 3 that I do not have.
 
+**Corollary 10b (other bases, progressions).** (i) Theorem 10 holds verbatim for every base a = 2 mod 4, since Phi_n(a) = 1 - mu(n) a = 3 mod 4 for squarefree n. (ii) For squarefree k, the number of primes p <= x with p = 1 mod k and v(p) odd is at least (c_k - o(1)) log2 x, where c_k = (6/pi^2) times the product of 1/(l+1) over primes l dividing k.
+*Proof of (ii).* A prime of order n is 1 mod n. Apply Theorem 10 to squarefree n divisible by k; these have density c_k.
+
 - **What it does not do.** It cannot separate v(p) = 1 from v(p) = 3, 5, ...: no congruence detects "every exponent at least 2". Closing that gap is exactly the missing step.
 
 ## 3. Equidistribution

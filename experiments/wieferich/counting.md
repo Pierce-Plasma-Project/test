@@ -55,7 +55,7 @@ Let d = ord_p(2) and Phi_d the d-th cyclotomic polynomial.
 
 **P3 (few Wieferich primes of small order).** For a fixed d, the Wieferich primes of order d are distinct primes p > d whose squares all divide Phi_d(2) < 2^d. So there are fewer than d / (2 log2 d) of them, and the number of Wieferich primes with ord_p(2) <= y is O(y^2 / log y), whatever their size.
 
-**P4 (computed here, unconditional).** No Wieferich prime of any size, other than 1093 and 3511, has ord_p(2) <= 100. Also certified for 229 orders up to 504 (`small_order.py`).
+**P4 (computed here, unconditional).** No Wieferich prime of any size, other than 1093 and 3511, has ord_p(2) <= 100. (Later sharpened with complete factorisations of Phi_n(2): the bound is 226, see `rounds.md` round 8.) Also certified for 229 orders up to 504 (`small_order.py`).
 *Method.* All primes below 10^10 were tested, so a new one exceeds 10^10 and its square divides the part of Phi_d(2) left after removing all prime factors below 10^9. Where that cofactor is below 10^20, or below 10^29 and not a square, this is impossible. The known ones have orders 364 and 1755. (Tables of complete factorisations of 2^n - 1 push this much further; that was not redone here.)
 
 **P5 (trivially, from the computation).** Exactly two Wieferich primes lie below 10^10; the other 455,052,508 odd primes below 10^10 are proved non-Wieferich.
