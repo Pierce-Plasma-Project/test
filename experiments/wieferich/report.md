@@ -1,6 +1,6 @@
 # Wieferich search: structural filters — negative result
 
-**Result: no rule passes.** 101 distinct hypotheses (61 in a first round, 40 more in a second) were tested on all 50,847,530 primes below 10^9 and none shows a near-miss deficit anywhere near the required significance. The Fermat quotient q(p) = (2^(p-1) - 1)/p mod p behaves as a uniform random residue with respect to every structure tried. There is no filter to recommend, and the success criteria were not weakened to produce one.
+**Result: no rule passes.** 102 distinct hypotheses (61 in a first round, 40 in a second, and an all-features machine-learning model in a third) were tested on all 50,847,530 primes below 10^9 and none shows a near-miss deficit anywhere near the required significance. The Fermat quotient q(p) = (2^(p-1) - 1)/p mod p behaves as a uniform random residue with respect to every structure tried. There is no filter to recommend, and the success criteria were not weakened to produce one.
 
 ## What was done
 
@@ -9,7 +9,7 @@
 | Data | `gen.c` computes q(p) with split x = a + b*p arithmetic. Exploration: 11 <= p < 10^9 (50,847,530 primes, bases 2, 3, 5, 7). Held-out: 10^9 <= p < 10^10 (404,204,977 primes, base 2). Both prime counts match pi(x); quotients were checked against Python `pow`; the only zeros are 1093 and 3511. |
 | Statistic | Near miss = \|q(p)\|/p < 0.01, q in (-p/2, p/2). Exact null probability per prime, (2*ceil(p/100) - 1)/p. |
 | Test | Each hypothesis splits the primes into cells; z = (observed - expected)/sd per cell. A filter needs a strongly negative z. |
-| Correction | 4,164 cells over all hypotheses. Corrected z > 5 requires raw \|z\| > 6.42. |
+| Correction | 4,168 cells over all hypotheses. Corrected z > 5 requires raw \|z\| > 6.42. |
 
 ## Evidence
 
@@ -53,6 +53,17 @@ Second round (H62-H101):
 - **More forms and factor structure:** cubic Jacobi sum 4p = L^2+27M^2, joint a^2+b^2 and x^2+2y^2 data, divisor counts of p+-1, second largest prime factor of p-1, period of the continued fraction of sqrt(p).
 - **More neighbourhood tests:** p +- 2^k prime, k*p+1 prime, second differences, gap-pair constellations, local prime density.
 
+Third round:
+
+- **H102, all features at once.** A gradient-boosted model (LightGBM, 300 trees, 94 features: bits, residues, gaps, orders and indices, factor structure, quadratic forms, splitting types) was trained on p < 7*10^8 to predict near misses and scored on 3,000,000 unseen primes in [7*10^8, 10^9). Validation AUC = 0.50043 +- 0.00119 (z = +0.36). The primes it scored as least likely to be near misses had 637 near misses against 600 expected in the lowest 1 % and 6,066 against 6,000 in the lowest 10 %: no deficit. On its own training data the model reaches AUC 0.62, which is pure memorised noise. So no combination of these features predicts anything either.
+- **Proved exclusions, taken to their limit.** p is Wieferich exactly when p^2 divides Phi_d(2) with d = ord_p(2), so every prime with Phi_d(2) < p^2 is excluded. This is strictly stronger than the known ord < 2 log2 p rule, and it removes 68 primes below 10^9 instead of 16 (`exact_exclusion.py`). That is 1.3 in a million, and at most one prime per order d, so it cannot shrink the search.
+
+## What "lowering the search space" can and cannot mean here
+
+- **Skipping primes:** not supported by anything found. The proved exclusions are negligible, and the statistical tests rule out near-miss deficits above about 1-2 % in any class holding a tenth of the primes or more.
+- **Skipping composites:** this is the only part of a candidate list that can be removed without loss. If the sieve stops well short of sqrt(N), a large share of tested candidates are composite (46 % at a sieve bound of 1000 near 10^10). Sieving deeper, or a cheaper compositeness stage, removes exactly those.
+- **Cheaper tests:** C1, C4 and C9 in `hypotheses.md`.
+
 ## Success criteria, one by one
 
 | Criterion | Status |
@@ -80,6 +91,7 @@ Timed on one CPU core of the analysis container, p near 10^10. **No GPU was avai
 | C4 Division-free base-2 Montgomery start | Verified correct on 17,976 primes (`verify_noR.py`); removes the per-prime R mod p^2 division. Speed unmeasured. |
 | C3 Sieve depth | Sieve by q while c_test * e^-gamma / ln q > c_mark. On CPU (1.67 ns per candidate to sieve vs 427 ns per test) that means sieving to sqrt(N). |
 | C2 Euler prefilter mod p | Rejected: stage 1 costs 0.62 of the full test, so it loses unless under 38 % of survivors are prime. |
+| C9 Deferred lift (Euler half first, quotient half only for survivors) | Exact, results identical. On CPU it only wins when most candidates are composite: 1.14x at 28 % primes, 0.89x at 54 %, 0.68x at 100 %. A GPU counts multiplications rather than latency, so the balance may differ there; unmeasured. |
 | C5-C8 Batching, batched inversion, harmonic identities, smaller exponents | Rejected by analysis; see `hypotheses.md`. |
 
 ## Reproduce
@@ -104,12 +116,15 @@ python3 h_batch2.py     # H28-H49
 python3 h_batch3.py     # H50-H61
 python3 h_batch4.py     # H62-H101 (p-only part)
 python3 h_batch5.py     # H62-H101 (feature-based part; resumable)
+python3 h_ml.py         # H102 (needs: pip install lightgbm)
+python3 exact_exclusion.py
 python3 confirm_heldout.py                  # held-out pass after round 1
 gcc -O3 -march=native -fopenmp -o confirm2 confirm2.c -lm && ./confirm2   # held-out pass after round 2
 python3 make_md.py                          # writes hypotheses.md
 gcc -O3 -march=native -o bench bench.c -lm && ./bench
 gcc -O3 -march=native -o sievebench sievebench.c -lm && ./sievebench
 python3 verify_noR.py
+gcc -O3 -march=native -o bench2 bench2.c -lm && ./bench2
 ```
 
 Data files (about 14 GB) are not committed; generation takes roughly 5 minutes on 4 cores, the feature files about 45 minutes, the analysis about 40 minutes. Needs gcc, Python 3 and NumPy 2.
