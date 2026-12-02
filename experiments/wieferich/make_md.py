@@ -1,6 +1,6 @@
 """Build hypotheses.md from results.jsonl (+ the hand-written cost-reduction log) and print the Bonferroni summary."""
 import json, wf, math
-rs = [json.loads(l) for l in open(wf.RES)]
+rs = sorted((json.loads(l) for l in open(wf.RES)), key=lambda r: int(r['id'][1:]))
 ids = [r['id'] for r in rs]; assert len(ids) == len(set(ids))
 M = sum(r['ncells'] for r in rs); zs = wf.z_bonf(M)
 real = [r for r in rs if r['id'] != 'H00']

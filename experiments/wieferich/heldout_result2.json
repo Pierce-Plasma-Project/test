@@ -1,0 +1,5 @@
+[
+ {"cell": "H73 sqrt2 bin3 (p=7 mod 8)", "z_explore": -4.35, "n": 2021372, "obs": 40298, "exp": 40427.4, "z_heldout": -0.65},
+ {"cell": "H91 2^(2^8) bin49", "z_explore": -3.07, "n": 8077307, "obs": 161457, "exp": 161546.1, "z_heldout": -0.22},
+ {"cell": "H64 base-12 digit sum 75", "z_explore": 3.15, "n": 1058774, "obs": 21275, "exp": 21175.5, "z_heldout": 0.69}
+]

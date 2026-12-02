@@ -2,9 +2,9 @@
 
 Exploration set: all 50,847,530 primes 11 <= p < 10^9. Statistic: near miss = |q(p)|/p < 0.01 with q(p) = (2^(p-1)-1)/p mod p taken in (-p/2, p/2). Null model: q(p) uniform on {0..p-1}, exact per-prime probability (2*ceil(p/100)-1)/p. Each hypothesis splits the primes into cells; z = (observed - expected)/sd per cell. A usable filter needs a cell with a near-miss **deficit**, i.e. a large negative z.
 
-- Hypotheses tested: **61** (plus H00 calibration). Cells tested in total: **2409**.
-- Bonferroni: a corrected z > 5 over 2409 tests needs a raw |z| > **6.33**.
-- Most negative cell: z = -2.98. Most positive cell: z = +3.50. Cells beyond the threshold: **0**.
+- Hypotheses tested: **101** (plus H00 calibration). Cells tested in total: **4164**.
+- Bonferroni: a corrected z > 5 over 4164 tests needs a raw |z| > **6.42**.
+- Most negative cell: z = -4.35. Most positive cell: z = +3.50. Cells beyond the threshold: **0**.
 - Verdict column: FAIL = no cell reaches the threshold (no evidence of structure).
 
 | ID | Hypothesis | Test (cells) | Cells | min z (cell) | max z (cell) | chi2/df | Cost of the feature | Verdict |
@@ -71,6 +71,46 @@ Exploration set: all 50,847,530 primes 11 <= p < 10^9. Statistic: near miss = |q
 | H59 | combinations over many small moduli | Cells: 20 quantile bins of prod_{l<=97, l|p-1}(1-1/l) (proxy for phi(p-1)/(p-1)); same for p+1; number of l <= 97 with p a QR mod l; least l with p a non-residue mod l. | 63 | -1.55 (phi(p-1)5) | +2.00 (leastNR41) | 0.61 | O(1) with sieve data | FAIL |
 | H60 | joint residue classes mod 30030, 2^16, 3^8, 5^5, 7^4 | One chi-square over all residue classes per modulus, as a z-score (Wilson-Hilferty). Tests interactions between the small moduli and joint low bits, beyond single moduli <= 512 and single bits. _Note: z is a heterogeneity statistic, not a signed deficit._ | 5 | -1.51 (mod 30030 (5760 classes)) | +1.06 (mod 7^4 (2058 classes)) | 0.81 | O(1) | FAIL |
 | H61 | Collatz total stopping time of p | p < 1e8. Cell = floor(stopping time / 8). | 50 | -2.18 (t23) | +2.01 (t6) | 0.85 | O(100) ops | FAIL |
+| H62 | alternating binary digit sum of p | Cell = (ones in even positions) - (ones in odd positions) + 16 (only its residue mod 3 is a residue-class property). | 15 | -1.41 (d11) | +1.65 (d18) | 0.87 | O(1) | FAIL |
+| H63 | adjacent 11 pairs in binary p; Rudin-Shapiro sign | Cells: number of positions with two consecutive 1 bits; its parity (Rudin-Shapiro sequence). | 23 | -1.65 (n11=3) | +1.74 (n11=6) | 0.64 | O(1) | FAIL |
+| H64 | base-6 and base-12 digit sums of p | Cells: digit sum in base 6; digit sum in base 12. | 96 | -2.23 (b6s47) | +3.15 (b12s75) | 0.93 | O(log p) | FAIL |
+| H65 | number of distinct digits of p (hex, decimal) | Cells: how many different hexadecimal digits occur in p; how many different decimal digits. | 13 | -0.93 (hex4) | +1.04 (dec4) | 0.28 | O(log p) | FAIL |
+| H66 | reversal of p is prime (binary, decimal) | Cell 1 = the bit-reversal of p is prime; cell 1 = the decimal reversal of p is prime (emirps and palindromic primes). | 4 | +0.00 (binrev=0) | +0.70 (binrev=1) | 0.14 | one primality test | FAIL |
+| H67 | p mod floor(sqrt p) | Cell = floor(50*(p mod s)/s), s = floor(sqrt p): a modulus that moves with p. | 50 | -2.25 (bin15) | +1.93 (bin5) | 0.70 | O(1) | FAIL |
+| H68 | residue classes mod 2^k - 1 and 2^k + 1, k = 10..14 | One chi-square per modulus as a z-score. These are the moduli natural to base 2 (binary digit-block sums). _Note: z is a heterogeneity statistic, not a signed deficit._ | 10 | -1.19 (mod 2^13+1 (5460 classes)) | +1.19 (mod 2^11-1 (1936 classes)) | 0.36 | O(1) | FAIL |
+| H69 | position of p inside its decade / power of 3 | Cells: floor(50*frac(log10 p)); floor(50*frac(log3 p)). | 100 | -2.57 (ter38) | +2.79 (dec20) | 0.92 | O(1) | FAIL |
+| H70 | splitting of x^3 - x - 1 mod p | Cell = number of roots mod p (0, 1, 3): Frobenius class in the S3 field of discriminant -23, i.e. whether p is represented by x^2+xy+6y^2. A non-abelian condition, not a residue class. | 3 | -0.55 (roots=1) | +1.41 (roots=3) | 0.78 | ~1 modexp in F_p[x]/(f) | FAIL |
+| H71 | splitting of x^4 - x - 1 and x^5 - x - 1 mod p | Cell = number of roots mod p (S4 and S5 Chebotarev classes). | 9 | -0.45 (quintic roots=3) | +1.26 (quartic roots=4) | 0.39 | ~1 modexp in F_p[x]/(f) | FAIL |
+| H72 | Frobenius trace a_p of the elliptic curve 11a (p < 1e6) | Non-CM curve y^2+y = x^3-x^2. Cells: a_p mod 2, 3, 5; sign of a_p; 10 bins of a_p/(2 sqrt p) (Sato-Tate angle). Only 78,494 primes: low power. | 21 | -2.09 (ST5) | +2.06 (ST9) | 0.82 | O(p) here (Schoof in general) | FAIL |
+| H73 | square root of 2 mod p | p = 7 mod 8. Cell = floor(50*r/p) with r = 2^((p+1)/4) mod p, the root that is itself a square. | 50 | -4.35 (bin3) | +2.04 (bin22) | 1.24 | one modexp mod p | FAIL |
+| H74 | square root of -1 mod p | p = 1 mod 4. Cell = floor(50*i/(p/2)) with i the smaller root of x^2 = -1. | 50 | -1.62 (bin23) | +2.81 (bin18) | 1.03 | one modexp mod p | FAIL |
+| H75 | primitive cube root of unity mod p | p = 1 mod 3. Cell = floor(50*w/(p/2)) with w the smaller root of x^2+x+1. | 50 | -3.04 (bin20) | +1.87 (bin28) | 1.19 | one modexp mod p | FAIL |
+| H76 | index of 5, 7 and 10 | Cells: [F_p^*:<5>], [F_p^*:<7>], [F_p^*:<10>] (the last is (p-1)/decimal period of 1/p), each pooled above 32. | 96 | -2.06 (i5=20) | +1.86 (i10=22) | 0.72 | needs factoring p-1 | FAIL |
+| H77 | Wilson quotient (p < 1e6) | w(p) = ((p-1)!+1)/p mod p. Cells: floor(20*value/p); near miss of that quantity yes/no. Low power (78,494 primes). | 22 | -1.84 (near=1) | +1.20 (bin14) | 0.70 | O(p) | FAIL |
+| H78 | Bernoulli number B_{p-3} via sum k^-3 (p < 1e6) | sum_{k<=(p-1)/2} k^-3 mod p, a fixed multiple of B_{p-3} (Wolstenholme-type quantity). Cells: floor(20*value/p); near miss of that quantity yes/no. Low power (78,494 primes). | 22 | -1.62 (bin2) | +1.86 (bin15) | 0.86 | O(p) | FAIL |
+| H79 | Euler number E_{p-3} via sum k^-2 (p < 1e6) | sum_{k<p/4} k^-2 mod p, a fixed multiple of E_{p-3}. Cells: floor(20*value/p); near miss of that quantity yes/no. Low power (78,494 primes). | 22 | -2.16 (bin6) | +2.27 (bin2) | 1.33 | O(p) | FAIL |
+| H80 | cubic Jacobi sum: 4p = L^2 + 27M^2 | p = 1 mod 3. Cells: L mod 5, 7, 8; M mod 4, 5, 7 (L, M both even is the ruled-out cubic character of 2). | 36 | -2.11 (L%7=4) | +2.18 (L%8=7) | 0.98 | Cornacchia | FAIL |
+| H81 | joint a^2+b^2 and x^2+2y^2 data (octic level) | p = 1 mod 8, p = a^2+b^2 = x^2+2y^2. Cell = (b/4 mod 8, y/2 mod 4): the combination that governs 8th and 16th power characters of 2. | 32 | -2.05 (c21) | +2.64 (c13) | 1.24 | two Cornacchia runs | FAIL |
+| H82 | p +- 2^k prime, k = 3..20 | Cell 1 = p+2^k (resp. p-2^k) is prime; and the number of such k. Binary-adapted neighbours (twins and cousins were already covered). | 82 | -1.98 (count9) | +2.04 (p+2^7:1) | 0.52 | primality tests | FAIL |
+| H83 | k*p + 1 prime for k = 4, 6, 8, 10, 12 | Cell 1 = k*p+1 is prime (generalised Sophie Germain; k = 2 was already ruled out). | 10 | -0.28 (6p+1=0) | +1.53 (6p+1=1) | 0.40 | one primality test | FAIL |
+| H84 | Fibonacci entry point index | Cell = (p - (5/p))/z(p) where z(p) is the first n with p | F_n (index of the golden ratio), pooled above 32. | 33 | -2.40 (i27) | +1.88 (i33) | 0.88 | needs factoring p+-1 | FAIL |
+| H85 | period of the continued fraction of sqrt(p) (p < 1e8) | Cells: 20 quantile bins of period/sqrt(p) (a proxy for the regulator of Q(sqrt p)); period mod 3; period mod 5. | 28 | -3.27 (q4) | +1.66 (q7) | 1.10 | O(sqrt p) | FAIL |
+| H86 | Stern diatomic value s(p) | Number of hyperbinary representations of p-1. Cells: s(p) mod 2, mod 3, mod 5; 20 quantile bins of s(p). | 29 | -2.13 (q10) | +2.71 (q4) | 0.93 | O(log p) | FAIL |
+| H87 | Pell quotient | P_{p-(2/p)}/p mod p for the Pell numbers (Wall-Sun-Sun analogue for 1+sqrt2). Cells: floor(50*value/p); near miss yes/no. | 52 | -1.43 (bin12) | +2.75 (bin2) | 0.80 | one more exponentiation (not a saving) | FAIL |
+| H88 | Fermat quotient to the base of the least primitive root g (g != 2) | q_g(p) with g the least primitive root, restricted to primes with g != 2 (for g = 2 it is q_2 itself, a trivial identity). Cells: floor(50*value/p); near miss yes/no. | 52 | -1.86 (bin41) | +2.09 (bin10) | 0.90 | one more exponentiation (not a saving) | FAIL |
+| H89 | number of divisors of p-1 and of p+1 | Cell = d(p-1); cell = d(p+1) (values with enough primes). | 136 | -2.41 (d(p-1)=100) | +2.16 (d(p+1)=16) | 0.83 | needs factoring | FAIL |
+| H90 | second largest prime factor of p-1 | Cell = floor(25*log P2/log p), P2 = second largest distinct prime factor of p-1 (0 if none). | 13 | -1.44 (u11) | +0.97 (u8) | 0.62 | needs factoring p-1 | FAIL |
+| H91 | partial chain 2^(2^k) mod p, k = 6, 8, 10 | A truncated version of the test itself: cell = floor(50*(2^(2^k) mod p)/p). Would be a cheaper pre-test. | 150 | -3.07 (2^(2^8):49) | +2.37 (2^(2^8):27) | 1.10 | k squarings mod p | FAIL |
+| H92 | Montgomery constants of p | Cells: top 6 bits of p^-1 mod 2^32 taken jointly (64 cells); floor(50*(2^-32 mod p)/p). | 114 | -2.32 (Rinv16) | +2.94 (ninv_top6=52) | 1.01 | already computed by the baseline | FAIL |
+| H93 | second difference of consecutive primes | Cell = (next gap - previous gap)/2 clipped to [-20, 20]. | 41 | -2.70 (d33) | +2.88 (d28) | 1.42 | free (sieve) | FAIL |
+| H94 | joint (previous gap, next gap) constellations | Cell = (previous gap, next gap) for both gaps <= 12: triplets, quadruplet members and similar patterns. | 28 | -1.77 (pat64) | +2.82 (pat24) | 1.13 | free (sieve) | FAIL |
+| H95 | local prime density | Cell = number of primes in (p-500, p+500). | 55 | -2.54 (n48) | +1.63 (n84) | 0.79 | free (sieve) | FAIL |
+| H96 | values of the class-number-one polynomials n^2+n+A | p = n^2+n+A for A = 1, 2, 3, 5, 11, 17, 41 (4p - D a square, D = 3..163), including the Euler polynomial. | 6 | -1.93 (n^2+n+3:1) | +0.86 (n^2+n+1:1) | 1.53 | O(1) | FAIL |
+| H97 | omega(ord_p(2)); ord_p(2) prime | Cells: number of distinct prime factors of ord_p(2); ord_p(2) prime yes/no (p is then a divisor of a Mersenne number with prime exponent). | 10 | -3.15 (w8) | +1.45 (w7) | 2.51 | needs ord_p(2) | FAIL |
+| H98 | continued fraction of p/2^L | L = bit length of p. Cells: length of the continued fraction of p/2^L; largest partial quotient (capped at 60). | 82 | -1.53 (maxpq54) | +1.83 (maxpq34) | 0.61 | O(log p) | FAIL |
+| H99 | partial Lucas-Lehmer chain s_k mod p | s_0 = 4, s_{k+1} = s_k^2 - 2 (powers of 2+sqrt3). Cell = floor(50*s_k/p) for k = 6, 12. | 100 | -2.39 (s_12:41) | +2.44 (s_12:18) | 1.05 | k squarings mod p | FAIL |
+| H100 | sign of ((p-1)/2)! mod p (p = 3 mod 4, p < 1e6) | Cell 1 = ((p-1)/2)! = +1 mod p, cell 0 = -1 (Mordell: decided by the class number h(-p) mod 4). Low power. | 2 | -0.87 (plus=1) | -0.58 (plus=0) | 0.55 | O(p) / class number | FAIL |
+| H101 | Jacobi symbol of p modulo composite Mersenne numbers | Cell = Jacobi symbol (p | 2^k - 1) for k = 11, 23, 29, 37 (prime factors up to 6e8, far beyond the residue range already examined). | 8 | -0.77 ((p|2^29-1)=0) | +1.17 ((p|2^29-1)=1) | 0.46 | O(log p) | FAIL |
 
 ## Cost-reduction ideas (not pruning; logged separately)
 
