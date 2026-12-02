@@ -68,6 +68,10 @@ Third round:
 
 See `counting.md`. In brief: the random model (q(p) uniform mod p) matches the data at every scale, from exact hits (2 observed, 2.22 expected below 10^10) to 144,910 primes with |q| <= 100,000 (144,881 expected). It predicts about ln ln x Wieferich primes up to x, so the chance of at least one in (a, b] is 1 - ln a/ln b: 1.5 % for 2^64 to 2^65, 50 % for 2^64 to 2^128. Proved facts are narrow: the cyclotomic characterisation and exclusion, a bound on Wieferich primes of small order, and a certificate computed here that no Wieferich prime of any size other than 1093 and 3511 has ord_p(2) <= 100. Infinitely many non-Wieferich primes is known only under the abc conjecture.
 
+## The one shrink that is real: composites in the candidate list (measured at 2^62)
+
+`deep.c`. In the window [2^62, 2^62 + 2^31), a sieve by primes up to 2^16 leaves 108.7 million candidates of which only 50.0 million are prime: 2.18 candidates tested per prime. Sieving to 2^31 leaves the primes alone. On one CPU core the whole pipeline (sieve plus test) runs 1.58x faster than with a 2^16 sieve and 2.35x faster than with a 2^10 sieve; the extra sieving costs 8 s against 33 s of tests saved. Full table in `hypotheses.md`. This is lossless, but it removes composites, not primes, and on a fast GPU the sieve becomes the bottleneck before the complete depth is reached. It is a cost reduction in the sense of the original brief, not a pruning rule.
+
 ## Success criteria, one by one
 
 | Criterion | Status |
@@ -131,6 +135,7 @@ gcc -O3 -march=native -o bench bench.c -lm && ./bench
 gcc -O3 -march=native -o sievebench sievebench.c -lm && ./sievebench
 python3 verify_noR.py
 gcc -O3 -march=native -o bench2 bench2.c -lm && ./bench2
+gcc -O3 -march=native -o deep deep.c && ./deep   # sieve-depth experiment at 2^62 (needs ~1 GB RAM, ~3 min)
 ```
 
 Data files (about 14 GB) are not committed; generation takes roughly 5 minutes on 4 cores, the feature files about 45 minutes, the analysis about 40 minutes. Needs gcc, Python 3 and NumPy 2.

@@ -24,3 +24,22 @@ These do not remove primes. They were measured on one CPU core of this container
 | Phi_ord(2) < p^2 | 68 (7 of them in [10^8, 10^9)) | 1.3e-6 |
 
 Neither excludes 1093 or 3511. The stronger rule is valid but removes at most one prime per order d, so it cannot matter for the search, and finding ord_p(2) costs more than the test.
+
+## Candidate-list shrink at 64-bit scale (round 5)
+
+`deep.c`, results in `deep_result.txt`. Window: the 2^30 odd integers in [2^62, 2^62 + 2^31). Test: 128-bit Montgomery, division-free start, verified against Python (finds 1093 and 3511, no hits among the first 3,000,000 primes of the window). One CPU thread; sieve is a plain bitmap sieve without bucketing.
+
+| Sieve by primes up to | Candidates tested | Candidates per prime | Sieve time | Test time | Total | Speed vs 2^16 |
+|---|---|---|---|---|---|---|
+| 2^10 | 173,187,944 | 3.47 | 2.8 s | 97.6 s | 100.4 s | 0.67x |
+| 2^13 | 133,681,498 | 2.68 | 4.6 s | 75.4 s | 80.0 s | 0.85x |
+| 2^16 | 108,668,451 | 2.18 | 6.4 s | 61.3 s | 67.7 s | 1.00x |
+| 2^20 | 87,161,808 | 1.74 | 8.7 s | 49.1 s | 57.8 s | 1.17x |
+| 2^24 | 72,930,674 | 1.46 | 10.8 s | 41.1 s | 51.9 s | 1.30x |
+| 2^28 | 59,667,572 | 1.19 | 12.6 s | 33.6 s | 46.2 s | 1.46x |
+| 2^31 (complete) | 49,967,500 | 1.00 | 14.6 s | 28.2 s | 42.8 s | 1.58x |
+
+- Test time is candidates times the measured 564 ns per test; sieve time is measured cumulatively.
+- This removes composites only. No prime is skipped, so no expected find is lost and 1093 and 3511 are unaffected.
+- On this CPU, deeper is better all the way to the complete sieve. One core-second of extra sieving removes 9.3 million candidates going from 2^16 to 2^20 and 4.9 million going from 2^28 to 2^31.
+- On a GPU the balance depends on test throughput. Extra sieving on a CPU core pays only while the GPU tests fewer than those 5 to 9 million candidates per second per sieving core; beyond that the sieve itself has to run on the GPU or be bucketed. Not measured here (no GPU).
