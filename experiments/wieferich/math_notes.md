@@ -89,6 +89,10 @@ Write v(p) for the exact power of p dividing 2^(p-1) - 1. Non-Wieferich means v(
 
 - **What it does not do.** It cannot separate v(p) = 1 from v(p) = 3, 5, ...: no congruence detects "every exponent at least 2". Closing that gap is exactly the missing step.
 
+## 2b. Fibonacci analogue
+
+**Theorem 12 (unconditional).** For every prime q = 5 or 7 mod 12 there is a prime p of rank of apparition q such that the exact power of p dividing F_(p-(5/p)) is odd. So at least (1/2 - o(1)) pi(log_phi x) primes up to x are either not Wall-Sun-Sun primes or satisfy p^3 | F_(p-(5/p)). Proof and checks: `rounds.md`, round 17.
+
 ## 3. Equidistribution
 
 **Proposition 8 (what is provable: averaging over the base).** For a prime p and A >= 1, the number of 1 <= a <= A prime to p with q_p(a) = 0 is A(p-1)/p^2 + O(p). Hence for A >= x^2 the average over bases a <= A of the number of base-a Wieferich primes up to x is log log x + O(1).
