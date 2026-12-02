@@ -64,6 +64,10 @@ Third round:
 - **Skipping composites:** this is the only part of a candidate list that can be removed without loss. If the sieve stops well short of sqrt(N), a large share of tested candidates are composite (46 % at a sieve bound of 1000 near 10^10). Sieving deeper, or a cheaper compositeness stage, removes exactly those.
 - **Cheaper tests:** C1, C4 and C9 in `hypotheses.md`.
 
+## How many Wieferich primes to expect
+
+See `counting.md`. In brief: the random model (q(p) uniform mod p) matches the data at every scale, from exact hits (2 observed, 2.22 expected below 10^10) to 144,910 primes with |q| <= 100,000 (144,881 expected). It predicts about ln ln x Wieferich primes up to x, so the chance of at least one in (a, b] is 1 - ln a/ln b: 1.5 % for 2^64 to 2^65, 50 % for 2^64 to 2^128. Proved facts are narrow: the cyclotomic characterisation and exclusion, a bound on Wieferich primes of small order, and a certificate computed here that no Wieferich prime of any size other than 1093 and 3511 has ord_p(2) <= 100. Infinitely many non-Wieferich primes is known only under the abc conjecture.
+
 ## Success criteria, one by one
 
 | Criterion | Status |
@@ -118,6 +122,8 @@ python3 h_batch4.py     # H62-H101 (p-only part)
 python3 h_batch5.py     # H62-H101 (feature-based part; resumable)
 python3 h_ml.py         # H102 (needs: pip install lightgbm)
 python3 exact_exclusion.py
+python3 count_model.py  # counting model test, writes count_model.json
+python3 small_order.py  # certificate for small orders
 python3 confirm_heldout.py                  # held-out pass after round 1
 gcc -O3 -march=native -fopenmp -o confirm2 confirm2.c -lm && ./confirm2   # held-out pass after round 2
 python3 make_md.py                          # writes hypotheses.md
